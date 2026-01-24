@@ -60,11 +60,13 @@ class TopUpController extends Controller
         ]);
 
         $wallet = Wallet::where("user_id", $top->user_id)->first();
-        $result = $wallet->credit + $top->nominals;
-
-        $wallet->update([
-            'credit' => $result
-        ]);
+        
+        if($top->status == "confirmed"){
+            $result = $wallet->credit + $top->nominals;
+            $wallet->update([
+                'credit' => $result
+            ]);
+        }
 
         return response()->json([
             'status' => "success",
